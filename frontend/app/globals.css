@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-fraunces: "Fraunces", serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  border-color: theme("colors.ink.100");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink-900 font-sans antialiased;
+}
+
+.dark body {
+  @apply bg-canvas-dark text-white;
+}
+
+::selection {
+  background: theme("colors.ink.400");
+  color: white;
+}
+
+/* Focus states — always visible, never suppressed */
+:focus-visible {
+  outline: 2px solid theme("colors.ink.500");
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* TipTap editor prose styling */
+.ProseMirror {
+  min-height: 60vh;
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: theme("colors.ink.100");
+}
+
+.editor-prose {
+  @apply font-display text-[1.15rem] leading-[1.8] text-ink-900;
+}
+
+.dark .editor-prose {
+  @apply text-white/90;
+}
+
+.editor-prose h1 {
+  @apply text-4xl font-semibold mt-10 mb-4;
+}
+.editor-prose h2 {
+  @apply text-2xl font-semibold mt-8 mb-3;
+}
+.editor-prose h3 {
+  @apply text-xl font-semibold mt-6 mb-2;
+}
+.editor-prose p {
+  @apply mb-4;
+}
+.editor-prose blockquote {
+  @apply border-l-2 border-ink-500 pl-4 italic text-ink-700 dark:text-white/70;
+}
+.editor-prose code {
+  @apply font-mono text-sm bg-ink-50 dark:bg-white/10 px-1.5 py-0.5 rounded;
+}
+.editor-prose pre {
+  @apply font-mono text-sm bg-canvas-panel text-white p-4 rounded-md overflow-x-auto;
+}
+.editor-prose table {
+  @apply w-full border-collapse my-4;
+}
+.editor-prose td, .editor-prose th {
+  @apply border border-ink-100 dark:border-canvas-border px-3 py-2;
+}
+.editor-prose ul {
+  @apply list-disc pl-6 mb-4;
+}
+.editor-prose ol {
+  @apply list-decimal pl-6 mb-4;
+}

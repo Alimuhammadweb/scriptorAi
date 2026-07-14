@@ -1,0 +1,13 @@
+{
+  "name": "scriptor-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scriptor AI — backend (NestJS) va frontendni (Next.js) birgalikda o'rnatish/ishga tushirish uchun yordamchi buyruqlar",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "node scripts/dev.js",
+    "dev:backend": "npm run start:dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend"
+  }
+}
